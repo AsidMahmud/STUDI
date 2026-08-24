@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STUDI — Your always-on study abroad companion | Studyln</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;0,9..144,700;1,9..144,450;1,9..144,600&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1B2A4A;
+    --navy-2:#233657;
+    --slate:#3E5C89;
+    --cream:#F6EFE1;
+    --ecru:#EAE0C8;
+    --paper:#FBF7EE;
+    --coral:#D6543C;
+    --coral-dark:#B8402B;
+    --gold:#E8A23D;
+    --ink:#20263A;
+    --ink-soft:#5A5F73;
+    --line:rgba(27,42,74,0.14);
+    --line-on-navy:rgba(246,239,225,0.18);
+    --radius:18px;
+    --shadow:0 20px 50px -20px rgba(27,42,74,0.35);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+
+  h1,h2,h3,.display{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    line-height:1.04;
+    letter-spacing:-0.01em;
+    margin:0;
+    color:var(--navy);
+  }
+  .mono{
+    font-family:'Space Mono',monospace;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+  }
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  :focus-visible{
+    outline:2.5px solid var(--coral);
+    outline-offset:3px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(22px);
+    transition:opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.is-visible{opacity:1; transform:translateY(0);}
+
+  /* ---------- NAV ---------- */
+  header.site{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(246,239,225,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 32px;
+    max-width:1180px;
+    margin:0 auto;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    text-decoration:none;
+  }
+  .brand-mark{
+    width:38px;height:38px;
+    border-radius:11px;
+    background:var(--navy);
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .brand-mark svg{width:22px;height:22px;}
+  .brand-text{display:flex; flex-direction:column; line-height:1;}
+  .brand-text .name{
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:20px;
+    color:var(--navy);
+    letter-spacing:0.01em;
+  }
+  .brand-text .sub{
+    font-family:'Space Mono',monospace;
+    font-size:10px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-top:2px;
+  }
+  nav.links{
+    display:flex;
+    align-items:center;
+    gap:30px;
+  }
+  nav.links a{
+    text-decoration:none;
+    font-size:14.5px;
+    font-weight:500;
+    color:var(--ink);
+    opacity:0.82;
+    transition:opacity 0.2s;
+  }
+  nav.links a:hover{opacity:1;}
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:12px 22px;
+    border-radius:999px;
+    font-weight:600;
+    font-size:14.5px;
+    text-decoration:none;
+    border:1.5px solid transparent;
+    cursor:pointer;
+    transition:transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    font-family:'Inter',sans-serif;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-coral{
+    background:var(--coral);
+    color:#fff;
+    box-shadow:0 10px 24px -10px rgba(214,84,60,0.6);
+  }
+  .btn-coral:hover{background:var(--coral-dark);}
+  .btn-ghost{
+    background:transparent;
+    border-color:var(--navy);
+    color:var(--navy);
+  }
+  .btn-ghost:hover{background:var(--navy); color:var(--cream);}
+  .btn-cream{
+    background:var(--cream);
+    color:var(--navy);
+  }
+  .btn-cream:hover{background:#fff;}
+  .nav-cta{display:flex; align-items:center;}
+  .menu-toggle{display:none; background:none; border:none; cursor:pointer; padding:6px;}
+  .menu-toggle svg{width:26px;height:26px;color:var(--navy);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:64px 0 30px;
+    overflow:hidden;
+  }
+  .hero .wrap{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:40px;
+    align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    font-family:'Space Mono',monospace;
+    font-size:11.5px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--coral-dark);
+    background:rgba(214,84,60,0.1);
+    border:1px solid rgba(214,84,60,0.25);
+    padding:7px 14px 7px 10px;
+    border-radius:999px;
+    margin-bottom:22px;
+  }
+  .eyebrow .dot{
+    width:7px;height:7px;border-radius:50%;
+    background:var(--coral);
+    animation:pulse 1.8s infinite;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:1; transform:scale(1);}
+    50%{opacity:0.4; transform:scale(0.8);}
+  }
+  .hero h1{
+    font-size:clamp(38px,5.2vw,64px);
+    margin-bottom:22px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    font-weight:450;
+    color:var(--coral);
+  }
+  .hero p.lede{
+    font-size:18px;
+    line-height:1.6;
+    color:var(--ink-soft);
+    max-width:480px;
+    margin-bottom:32px;
+  }
+  .hero-ctas{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    margin-bottom:38px;
+  }
+  .trust-row{
+    display:flex;
+    gap:28px;
+    flex-wrap:wrap;
+  }
+  .trust-row .item{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:13.5px;
+    color:var(--ink-soft);
+    font-weight:500;
+  }
+  .trust-row svg{width:16px;height:16px; color:var(--coral); flex-shrink:0;}
+
+  .hero-art{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:460px;
+  }
+  .hero-art .halo{
+    position:absolute;
+    width:420px;height:420px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(232,162,61,0.28) 0%, rgba(232,162,61,0.08) 55%, transparent 75%);
+    z-index:0;
+  }
+  .hero-art .ring{
+    position:absolute;
+    width:400px;height:400px;
+    border-radius:50%;
+    border:1.5px dashed rgba(27,42,74,0.22);
+    z-index:0;
+    animation:spin 40s linear infinite;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg);} }
+  .hero-art img{
+    position:relative;
+    z-index:2;
+    width:100%;
+    max-width:420px;
+    filter:drop-shadow(0 30px 40px rgba(27,42,74,0.28));
+    animation:float 5s ease-in-out infinite;
+  }
+  @keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-14px);}
+  }
+  .boarding-tag{
+    position:absolute;
+    z-index:3;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:12px 16px;
+    box-shadow:var(--shadow);
+    font-family:'Space Mono',monospace;
+  }
+  .boarding-tag.tag-1{
+    top:6%;
+    left:-4%;
+  }
+  .boarding-tag.tag-1 .k{font-size:9px; color:var(--ink-soft); letter-spacing:0.1em;}
+  .boarding-tag.tag-1 .v{font-size:13px; color:var(--navy); font-weight:700; margin-top:2px;}
+  .boarding-tag.tag-2{
+    bottom:2%;
+    right:-6%;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .boarding-tag.tag-2 .pip{width:8px;height:8px;border-radius:50%;background:#3EBF6D;}
+  .boarding-tag.tag-2 span.label{font-size:11px; color:var(--navy); font-weight:700; letter-spacing:0.06em;}
+
+  @media (max-width:980px){
+    .hero .wrap{grid-template-columns:1fr; text-align:left;}
+    .hero-art{order:-1; min-height:340px; margin-bottom:10px;}
+    .boarding-tag.tag-1{left:2%; top:0;}
+    .boarding-tag.tag-2{right:2%;}
+  }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section{padding:96px 0;}
+  .section-head{
+    max-width:640px;
+    margin-bottom:56px;
+  }
+  .section-head .eyebrow{margin-bottom:18px;}
+  .section-head h2{
+    font-size:clamp(30px,4vw,44px);
+    margin-bottom:16px;
+  }
+  .section-head p{
+    font-size:17px;
+    color:var(--ink-soft);
+    line-height:1.65;
+  }
+  .section-head.center{margin-left:auto; margin-right:auto; text-align:center;}
+  .section-head.center .eyebrow{margin-left:auto;margin-right:auto;}
+
+  /* ---------- CHAT DEMO ---------- */
+  .chat-section{
+    background:var(--navy);
+    color:var(--cream);
+    position:relative;
+  }
+  .chat-section .section-head h2{color:var(--cream);}
+  .chat-section .section-head p{color:rgba(246,239,225,0.68);}
+  .chat-section .eyebrow{
+    color:var(--gold);
+    background:rgba(232,162,61,0.14);
+    border-color:rgba(232,162,61,0.35);
+  }
+  .chat-grid{
+    display:grid;
+    grid-template-columns:0.85fr 1.15fr;
+    gap:52px;
+    align-items:center;
+  }
+  .chat-features{display:flex; flex-direction:column; gap:26px;}
+  .chat-feature{display:flex; gap:16px;}
+  .chat-feature .num{
+    font-family:'Space Mono',monospace;
+    font-size:13px;
+    color:var(--gold);
+    border:1px solid rgba(232,162,61,0.4);
+    width:34px;height:34px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .chat-feature h3{
+    color:var(--cream);
+    font-size:18px;
+    font-weight:600;
+    margin-bottom:6px;
+  }
+  .chat-feature p{
+    color:rgba(246,239,225,0.65);
+    font-size:14.5px;
+    line-height:1.6;
+    margin:0;
+  }
+
+  .phone{
+    background:var(--paper);
+    border-radius:26px;
+    box-shadow:0 40px 80px -30px rgba(0,0,0,0.55);
+    overflow:hidden;
+    border:1px solid rgba(0,0,0,0.06);
+    max-width:400px;
+    margin:0 auto;
+  }
+  .phone-head{
+    background:var(--navy-2);
+    padding:16px 18px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .phone-head .avatar{
+    width:34px;height:34px;
+    border-radius:10px;
+    background:var(--cream);
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+    flex-shrink:0;
+  }
+  .phone-head .avatar img{width:100%;height:100%;object-fit:cover;object-position:top;}
+  .phone-head .who{line-height:1.25;}
+  .phone-head .who .n{color:#fff; font-weight:700; font-size:14px;}
+  .phone-head .who .s{
+    color:#7EE0A3;
+    font-size:11.5px;
+    font-weight:500;
+    display:flex; align-items:center; gap:5px;
+  }
+  .phone-head .who .s::before{
+    content:"";
+    width:6px;height:6px;border-radius:50%;
+    background:#3EBF6D;
+    display:inline-block;
+  }
+  .phone-body{
+    min-height:400px;
+    max-height:400px;
+    overflow-y:auto;
+    padding:20px 16px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(232,162,61,0.08), transparent 40%),
+      var(--paper);
+  }
+  .bubble{
+    max-width:82%;
+    padding:11px 14px;
+    border-radius:16px;
+    font-size:13.8px;
+    line-height:1.5;
+    animation:pop 0.35s ease;
+  }
+  @keyframes pop{ from{opacity:0; transform:translateY(6px) scale(0.98);} to{opacity:1; transform:translateY(0) scale(1);} }
+  .bubble.bot{
+    background:#fff;
+    border:1px solid var(--line);
+    border-bottom-left-radius:4px;
+    align-self:flex-start;
+    color:var(--ink);
+  }
+  .bubble.user{
+    background:var(--coral);
+    color:#fff;
+    border-bottom-right-radius:4px;
+    align-self:flex-end;
+  }
+  .bubble.handoff{
+    align-self:flex-start;
+    max-width:92%;
+    background:linear-gradient(135deg, rgba(232,162,61,0.16), rgba(214,84,60,0.1));
+    border:1px solid rgba(232,162,61,0.4);
+    border-radius:14px;
+    padding:12px 14px;
+  }
+  .bubble.handoff .tag{
+    font-family:'Space Mono',monospace;
+    font-size:10px;
+    color:var(--coral-dark);
+    letter-spacing:0.08em;
+    margin-bottom:6px;
+    display:block;
+  }
+  .bubble.handoff strong{display:block; font-size:13.8px; margin-bottom:3px; color:var(--navy);}
+  .bubble.handoff span.desc{font-size:12.8px; color:var(--ink-soft); line-height:1.5;}
+  .typing{
+    align-self:flex-start;
+    display:flex;
+    gap:4px;
+    padding:12px 14px;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:16px;
+    border-bottom-left-radius:4px;
+  }
+  .typing span{
+    width:6px;height:6px;border-radius:50%;
+    background:var(--ink-soft);
+    opacity:0.5;
+    animation:blink 1.2s infinite;
+  }
+  .typing span:nth-child(2){animation-delay:0.2s;}
+  .typing span:nth-child(3){animation-delay:0.4s;}
+  @keyframes blink{ 0%,80%,100%{opacity:0.25;} 40%{opacity:0.9;} }
+
+  .phone-suggest{
+    padding:12px 14px 16px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    background:var(--paper);
+    border-top:1px solid var(--line);
+  }
+  .chip{
+    font-size:12px;
+    font-weight:500;
+    padding:8px 13px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    background:#fff;
+    cursor:pointer;
+    color:var(--navy);
+    transition:background 0.15s, transform 0.15s;
+  }
+  .chip:hover{background:var(--ecru); transform:translateY(-1px);}
+  .chip:disabled{opacity:0.4; cursor:not-allowed; transform:none;}
+
+  @media (max-width:900px){
+    .chat-grid{grid-template-columns:1fr; gap:40px;}
+    .chat-features{order:2;}
+  }
+
+  /* ---------- FAQ CATEGORIES ---------- */
+  .faq-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+  }
+  .faq-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:28px 26px;
+    transition:transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s;
+  }
+  .faq-card:hover{
+    transform:translateY(-6px);
+    box-shadow:var(--shadow);
+    border-color:rgba(214,84,60,0.35);
+  }
+  .faq-card .icon{
+    width:46px;height:46px;
+    border-radius:12px;
+    background:var(--navy);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:18px;
+  }
+  .faq-card .icon svg{width:23px;height:23px; color:var(--gold);}
+  .faq-card h3{font-size:18px; margin-bottom:8px;}
+  .faq-card p{font-size:14px; color:var(--ink-soft); line-height:1.6; margin:0 0 14px;}
+  .faq-card .sample{
+    font-size:12.5px;
+    color:var(--coral-dark);
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .faq-card .sample svg{width:13px;height:13px;}
+
+  @media (max-width:900px){
+    .faq-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:620px){
+    .faq-grid{grid-template-columns:1fr;}
+  }
+
+  /* ---------- JOURNEY / BOARDING PASS TIMELINE ---------- */
+  .journey-section{
+    background:var(--navy);
+    color:var(--cream);
+    padding:100px 0 90px;
+    position:relative;
+    overflow:hidden;
+  }
+  .journey-section::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:radial-gradient(circle, rgba(246,239,225,0.06) 1px, transparent 1px);
+    background-size:26px 26px;
+    opacity:0.5;
+    pointer-events:none;
+  }
+  .journey-section .section-head h2{color:var(--cream);}
+  .journey-section .section-head p{color:rgba(246,239,225,0.65);}
+  .journey-section .eyebrow{
+    color:var(--gold);
+    background:rgba(232,162,61,0.14);
+    border-color:rgba(232,162,61,0.35);
+  }
+
+  .journey-track-wrap{
+    position:relative;
+    overflow-x:auto;
+    padding-bottom:20px;
+    -webkit-overflow-scrolling:touch;
+  }
+  .journey-track{
+    position:relative;
+    display:flex;
+    gap:0;
+    min-width:max-content;
+    padding:34px 6px 6px;
+  }
+  .flight-path{
+    position:absolute;
+    top:76px;
+    left:0;
+    right:0;
+    height:2px;
+    z-index:0;
+  }
+  .flight-path svg{width:100%; height:60px; display:block; overflow:visible;}
+
+  .stub{
+    position:relative;
+    z-index:1;
+    width:236px;
+    flex-shrink:0;
+    padding:0 14px;
+  }
+  .stub-card{
+    background:var(--paper);
+    color:var(--ink);
+    border-radius:14px;
+    padding:20px 18px 18px;
+    position:relative;
+    box-shadow:0 18px 40px -18px rgba(0,0,0,0.5);
+  }
+  .stub-card::before,.stub-card::after{
+    content:"";
+    position:absolute;
+    width:16px;height:16px;
+    background:var(--navy);
+    border-radius:50%;
+    top:50%;
+    transform:translateY(-50%);
+  }
+  .stub-card::before{left:-8px;}
+  .stub-card::after{right:-8px;}
+  .stub .stage-no{
+    font-family:'Space Mono',monospace;
+    font-size:11px;
+    color:var(--coral-dark);
+    letter-spacing:0.08em;
+    margin-bottom:10px;
+    display:block;
+  }
+  .stub .plane-dot{
+    position:absolute;
+    top:-28px;
+    left:50%;
+    transform:translateX(-50%);
+    width:46px;height:46px;
+    border-radius:50%;
+    background:var(--coral);
+    display:flex;align-items:center;justify-content:center;
+    border:4px solid var(--navy);
+    box-shadow:0 8px 18px -6px rgba(214,84,60,0.7);
+  }
+  .stub.hub .plane-dot{background:var(--gold); }
+  .stub .plane-dot svg{width:20px;height:20px; color:#fff;}
+  .stub h3{font-size:16px; margin-bottom:8px; color:var(--navy); line-height:1.25;}
+  .stub p{font-size:12.8px; color:var(--ink-soft); line-height:1.55; margin:0;}
+  .stub .perf{
+    height:0;
+    border-top:1.5px dashed rgba(27,42,74,0.25);
+    margin:14px 0;
+  }
+  .stub .tag-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-family:'Space Mono',monospace;
+    font-size:9.5px;
+    color:var(--ink-soft);
+    letter-spacing:0.05em;
+  }
+
+  .loop-note{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-top:36px;
+    font-family:'Space Mono',monospace;
+    font-size:12.5px;
+    color:rgba(246,239,225,0.55);
+    letter-spacing:0.05em;
+  }
+  .loop-note svg{width:16px;height:16px; color:var(--gold);}
+
+  .scroll-hint{
+    display:none;
+    align-items:center;
+    gap:8px;
+    font-size:12px;
+    color:rgba(246,239,225,0.5);
+    margin-top:14px;
+    font-family:'Space Mono',monospace;
+  }
+  @media (max-width:760px){
+    .scroll-hint{display:flex;}
+  }
+
+  /* ---------- HANDOFF SECTION ---------- */
+  .handoff-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:56px;
+    align-items:center;
+  }
+  .handoff-list{list-style:none; margin:0 0 32px; padding:0; display:flex; flex-direction:column; gap:18px;}
+  .handoff-list li{
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+    font-size:15px;
+    color:var(--ink);
+    line-height:1.55;
+  }
+  .handoff-list li svg{
+    width:20px;height:20px;
+    color:var(--coral);
+    flex-shrink:0;
+    margin-top:2px;
+  }
+  .counsellor-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:30px;
+    box-shadow:var(--shadow);
+  }
+  .counsellor-card .top-row{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:20px;
+    padding-bottom:20px;
+    border-bottom:1px dashed var(--line);
+  }
+  .counsellor-avatar{
+    width:52px;height:52px;
+    border-radius:50%;
+    background:linear-gradient(135deg, var(--slate), var(--navy));
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:19px;
+    flex-shrink:0;
+  }
+  .counsellor-card .top-row .n{font-weight:700; font-size:15.5px; color:var(--navy);}
+  .counsellor-card .top-row .r{font-size:12.5px; color:var(--ink-soft);}
+  .counsellor-card .meta-row{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px;}
+  .meta-pill{
+    font-size:11.5px;
+    font-family:'Space Mono',monospace;
+    padding:6px 11px;
+    border-radius:999px;
+    background:var(--ecru);
+    color:var(--navy);
+  }
+  .counsellor-card p.note{font-size:13.5px; color:var(--ink-soft); line-height:1.6; margin-bottom:20px;}
+
+  @media (max-width:900px){
+    .handoff-grid{grid-template-columns:1fr; gap:44px;}
+  }
+
+  /* ---------- CTA BAND ---------- */
+  .cta-band{
+    background:linear-gradient(135deg, var(--coral) 0%, var(--coral-dark) 100%);
+    color:#fff;
+    padding:80px 0;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .cta-band::before{
+    content:"";
+    position:absolute;
+    width:600px;height:600px;
+    background:radial-gradient(circle, rgba(255,255,255,0.14), transparent 70%);
+    top:-260px; left:50%; transform:translateX(-50%);
+  }
+  .cta-band h2{
+    color:#fff;
+    font-size:clamp(28px,4vw,42px);
+    margin-bottom:16px;
+    position:relative;
+  }
+  .cta-band p{
+    color:rgba(255,255,255,0.85);
+    font-size:16.5px;
+    max-width:480px;
+    margin:0 auto 34px;
+    position:relative;
+  }
+  .cta-band .hero-ctas{justify-content:center; position:relative;}
+  .cta-band .btn-ghost{border-color:#fff; color:#fff;}
+  .cta-band .btn-ghost:hover{background:#fff; color:var(--coral-dark);}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--navy);
+    color:rgba(246,239,225,0.7);
+    padding:60px 0 30px;
+  }
+  .footer-top{
+    display:flex;
+    justify-content:space-between;
+    gap:40px;
+    flex-wrap:wrap;
+    padding-bottom:40px;
+    border-bottom:1px solid var(--line-on-navy);
+    margin-bottom:24px;
+  }
+  .footer-brand .brand-text .name{color:var(--cream);}
+  .footer-brand p{font-size:13.5px; max-width:280px; line-height:1.6; margin-top:14px; color:rgba(246,239,225,0.55);}
+  .footer-cols{display:flex; gap:60px; flex-wrap:wrap;}
+  .footer-col h4{
+    font-family:'Space Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:16px;
+  }
+  .footer-col ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:11px;}
+  .footer-col a{text-decoration:none; font-size:13.5px; color:rgba(246,239,225,0.68);}
+  .footer-col a:hover{color:#fff;}
+  .footer-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    font-size:12.5px;
+    color:rgba(246,239,225,0.45);
+  }
+
+  /* ---------- Mobile nav ---------- */
+  @media (max-width:860px){
+    nav.links{
+      position:fixed;
+      top:70px; left:0; right:0;
+      background:var(--paper);
+      flex-direction:column;
+      align-items:flex-start;
+      padding:20px 32px 26px;
+      gap:16px;
+      border-bottom:1px solid var(--line);
+      display:none;
+      box-shadow:0 20px 30px -20px rgba(0,0,0,0.2);
+    }
+    nav.links.open{display:flex;}
+    nav.links .btn{width:100%; justify-content:center;}
+    .menu-toggle{display:block;}
+  }
+
+  @media (max-width:640px){
+    .wrap{padding:0 20px;}
+    .section{padding:70px 0;}
+    .chat-features{display:none;}
+    .handoff-grid{gap:36px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a href="#top" class="brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3C8 3 5 6 5 10c0 3 1.5 5 2.5 6.2L7 21l3.2-1.6c.6.1 1.2.2 1.8.2s1.2-.1 1.8-.2L17 21l-.5-4.8C17.5 15 19 13 19 10c0-4-3-7-7-7z" stroke="#F6EFE1" stroke-width="1.4" stroke-linejoin="round"/><circle cx="9.2" cy="10" r="1.5" fill="#E8A23D"/><circle cx="14.8" cy="10" r="1.5" fill="#E8A23D"/></svg>
+      </span>
+      <span class="brand-text">
+        <span class="name">STUDI</span>
+        <span class="sub">by Studyln</span>
+      </span>
+    </a>
+    <nav class="links" id="navLinks">
+      <a href="#how-it-works">How it works</a>
+      <a href="#meet-studi">Meet STUDI</a>
+      <a href="#journey">Journey</a>
+      <a href="#faqs">FAQs</a>
+      <a href="#counsellor" class="btn btn-coral">Talk to a counsellor</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="dot"></span>AI Study Abroad Companion</span>
+        <h1>Ask STUDI.<br>Land <em>anywhere.</em></h1>
+        <p class="lede">Studyln's always-on chatbot answers your study-abroad questions the moment they hit you — and knows exactly when to hand you to a real counsellor.</p>
+        <div class="hero-ctas">
+          <a href="#meet-studi" class="btn btn-coral">
+            Ask STUDI a question
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="#counsellor" class="btn btn-ghost">Talk to a counsellor</a>
+        </div>
+        <div class="trust-row">
+          <span class="item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            Live 24/7, every timezone
+          </span>
+          <span class="item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            Answers from Studyln's database
+          </span>
+          <span class="item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            Hands off to humans when it matters
+          </span>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="halo"></div>
+        <div class="ring"></div>
+        <div class="boarding-tag tag-1">
+          <div class="k">Boarding pass</div>
+          <div class="v">STUDENT → ANYWHERE</div>
+        </div>
+        <img src="media/studi-mascot.png" alt="STUDI, Studyln's owl mascot in aviator goggles and a backpack, wings spread, ready to guide students abroad">
+        <div class="boarding-tag tag-2">
+          <span class="pip"></span>
+          <span class="label">STUDI IS ONLINE</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how-it-works">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow" style="color:var(--coral-dark); background:rgba(214,84,60,0.1); border-color:rgba(214,84,60,0.25);">How it works</span>
+        <h2>One companion, from first question to visa stamp.</h2>
+        <p>STUDI isn't a generic FAQ bot bolted onto a website. It's trained on Studyln's own knowledge base, and it's built to know its limits — routing you to a human the moment your question needs one.</p>
+      </div>
+      <div class="faq-grid" id="howGrid">
+        <div class="faq-card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20l-8-4V6l8 4 8-4v10l-8 4z"/><path d="M12 10V4"/></svg></div>
+          <h3>Ask anything, anytime</h3>
+          <p>Course lists, tuition ranges, IELTS cut-offs, intake dates — STUDI answers straight from Studyln's live database, no waiting for office hours.</p>
+        </div>
+        <div class="faq-card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.5 4-5 7-5s5.8 1.5 7 5"/></svg></div>
+          <h3>Builds your profile</h3>
+          <p>A few natural questions about your grades, budget and destination help STUDI understand exactly where you stand — no long forms.</p>
+        </div>
+        <div class="faq-card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12h8M8 16h5M7 4h10a2 2 0 012 2v13l-4-2-3 2-3-2-4 2V6a2 2 0 012-2z"/></svg></div>
+          <h3>Knows when to escalate</h3>
+          <p>Visa deadlines, document reviews, edge-case questions — the moment it's personal, STUDI books you straight into a Studyln counsellor's calendar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAT DEMO -->
+  <section class="section chat-section" id="meet-studi">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Meet STUDI</span>
+        <h2>Try the kind of conversation students have every day.</h2>
+        <p>Tap a question below and watch STUDI work — pulling a straight answer from Studyln's knowledge base, and flagging the one question that needs a human touch.</p>
+      </div>
+      <div class="chat-grid">
+        <div class="chat-features reveal">
+          <div class="chat-feature">
+            <span class="num">1</span>
+            <div>
+              <h3>Instant, sourced answers</h3>
+              <p>Every reply is grounded in Studyln's own FAQ and country guides — not a guess.</p>
+            </div>
+          </div>
+          <div class="chat-feature">
+            <span class="num">2</span>
+            <div>
+              <h3>Reads the moment</h3>
+              <p>STUDI can tell a general question apart from one that needs a look at your actual documents.</p>
+            </div>
+          </div>
+          <div class="chat-feature">
+            <span class="num">3</span>
+            <div>
+              <h3>Warm handoff, not a dead end</h3>
+              <p>When it's time for a human, STUDI books the slot and briefs your counsellor before you even arrive.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="phone reveal">
+          <div class="phone-head">
+            <span class="avatar"><img src="media/studi-mascot.png" alt=""></span>
+            <div class="who">
+              <div class="n">STUDI</div>
+              <div class="s">Online now</div>
+            </div>
+          </div>
+          <div class="phone-body" id="phoneBody">
+            <div class="bubble bot">Hey! I'm STUDI 🦉 Ask me anything about studying abroad with Studyln — universities, visas, tests, costs, all of it.</div>
+          </div>
+          <div class="phone-suggest" id="phoneSuggest">
+            <button class="chip" data-q="ielts">What IELTS score do I need for Canada?</button>
+            <button class="chip" data-q="cost">How much does studying in the UK cost?</button>
+            <button class="chip" data-q="visa">My visa interview is in 3 days, help!</button>
+            <button class="chip" data-q="reset">↺ Restart demo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ CATEGORIES -->
+  <section class="section" id="faqs">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow" style="color:var(--coral-dark); background:rgba(214,84,60,0.1); border-color:rgba(214,84,60,0.25);">What STUDI covers</span>
+        <h2>Six topics, one always-open tab.</h2>
+        <p>Every category below is pulled live from Studyln's counsellor-verified knowledge base, kept current as intakes, fees and requirements change.</p>
+      </div>
+      <div class="faq-grid">
+        <div class="faq-card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg></div>
+          <h3>Universities &amp; courses</h3>
+          <p>Compare programs, rankings and intakes across 40+ destination countries.</p>
+          <span class="sample">"Which UK unis offer MSc Data Science?" <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+        <div class="faq-card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 11h16"/></svg></div>
+          <h3>Visa &amp; documentation</h3>
+          <p>Checklists, timelines and country-specific paperwork, explained plainly.</p>
+          <span class="sample">"What documents does an F-1 visa need?" <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+        <div class="faq-card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+          <h3>Tests: IELTS, PTE, Duolingo</h3>
+          <p>Score requirements by country and course, plus prep resources.</p>
+          <span class="sample">"Does Australia accept Duolingo?" <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+        <div class="faq-card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 6.5c0-1.7-2.2-3-5-3s-5 1.3-5 3 2.2 3 5 3 5 1.3 5 3-2.2 3-5 3-5-1.3-5-3"/></svg></div>
+          <h3>Costs &amp; scholarships</h3>
+          <p>Tuition ranges, living costs and scholarships you may qualify for.</p>
+          <span class="sample">"Any scholarships for Bangladeshi students?" <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+        <div class="faq-card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></div>
+          <h3>Pre-departure</h3>
+          <p>Packing lists, flight timing, insurance and what your first week looks like.</p>
+          <span class="sample">"What should I pack for Canadian winter?" <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+        <div class="faq-card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-6 9 6-9 6-9-6z"/><path d="M3 9v7l9 6 9-6V9"/></svg></div>
+          <h3>Accommodation</h3>
+          <p>On-campus vs private housing, deposits, and booking timelines.</p>
+          <span class="sample">"When should I book student housing?" <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOURNEY: BOARDING PASS TIMELINE -->
+  <section class="journey-section" id="journey">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">The full journey</span>
+        <h2>Your itinerary, from first question to your first referral.</h2>
+        <p>Every stage is a real step Studyln takes with you — STUDI is the thread that runs through all of it, and loops the next student in when you succeed.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="journey-track-wrap" id="journeyScroll">
+        <div class="journey-track">
+          <div class="flight-path">
+            <svg viewBox="0 0 2360 60" preserveAspectRatio="none">
+              <path d="M0,30 L2360,30" stroke="rgba(246,239,225,0.25)" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <div class="stub reveal">
+            <div class="plane-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></div>
+            <div class="stub-card">
+              <span class="stage-no">Stage 01</span>
+              <h3>Discover STUDI content</h3>
+              <p>A student finds Studyln's guides, videos or social posts — and meets STUDI along the way.</p>
+              <div class="perf"></div>
+              <div class="tag-row"><span>ENTRY</span><span>WEB / SOCIAL</span></div>
+            </div>
+          </div>
+
+          <div class="stub reveal">
+            <div class="plane-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></div>
+            <div class="stub-card">
+              <span class="stage-no">Stage 02</span>
+              <h3>Ask STUDI</h3>
+              <p>The first real question gets asked, right in chat — no sign-up wall in the way.</p>
+              <div class="perf"></div>
+              <div class="tag-row"><span>CHAT</span><span>24/7</span></div>
+            </div>
+          </div>
+
+          <div class="stub reveal">
+            <div class="plane-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.5 4-5 7-5s5.8 1.5 7 5"/></svg></div>
+            <div class="stub-card">
+              <span class="stage-no">Stage 03</span>
+              <h3>Profile assessment</h3>
+              <p>STUDI learns grades, budget, test scores and target country through natural conversation.</p>
+              <div class="perf"></div>
+              <div class="tag-row"><span>PROFILE</span><span>AUTO</span></div>
+            </div>
+          </div>
+
+          <div class="stub hub reveal">
+            <div class="plane-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+            <div class="stub-card">
+              <span class="stage-no">Stage 04</span>
+              <h3>Qualified lead</h3>
+              <p>A student ready for real guidance is flagged and routed — this is where STUDI hands off.</p>
+              <div class="perf"></div>
+              <div class="tag-row"><span>HANDOFF</span><span>→ HUMAN</span></div>
+            </div>
+          </div>
+
+          <div class="stub reveal">
+            <div class="plane-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2M10 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+            <div class="stub-card">
+              <span class="stage-no">Stage 05</span>
+              <h3>Counselling</h3>
+              <p>A Studyln counsellor takes over with a full brief already in hand — no repeating yourself.</p>
+              <div class="perf"></div>
+              <div class="tag-row"><span>1:1</span><span>BOOKED</span></div>
+            </div>
+          </div>
+
+          <div class="stub reveal">
+            <div class="plane-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></div>
+            <div class="stub-card">
+              <span class="stage-no">Stage 06</span>
+              <h3>Application</h3>
+              <p>Forms, essays and documents get filed, with STUDI answering process questions along the way.</p>
+              <div class="perf"></div>
+              <div class="tag-row"><span>DOCS</span><span>FILED</span></div>
+            </div>
+          </div>
+
+          <div class="stub reveal">
+            <div class="plane-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg></div>
+            <div class="stub-card">
+              <span class="stage-no">Stage 07</span>
+              <h3>Visa</h3>
+              <p>Interview prep, document checks and status updates, tracked right in the chat.</p>
+              <div class="perf"></div>
+              <div class="tag-row"><span>STATUS</span><span>TRACKED</span></div>
+            </div>
+          </div>
+
+          <div class="stub reveal">
+            <div class="plane-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-6 9 6-9 6-9-6z"/><path d="M3 9v7l9 6 9-6V9"/></svg></div>
+            <div class="stub-card">
+              <span class="stage-no">Stage 08</span>
+              <h3>Pre-departure</h3>
+              <p>Packing, flights, housing and orientation — the last checklist before takeoff.</p>
+              <div class="perf"></div>
+              <div class="tag-row"><span>CHECKLIST</span><span>READY</span></div>
+            </div>
+          </div>
+
+          <div class="stub hub reveal">
+            <div class="plane-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2L12 16.4l-6.3 4.6 2.3-7.2-6-4.6h7.6z"/></svg></div>
+            <div class="stub-card">
+              <span class="stage-no">Stage 09</span>
+              <h3>Successful student</h3>
+              <p>Landed, enrolled, settled in — and still just a message away from STUDI if anything comes up.</p>
+              <div class="perf"></div>
+              <div class="tag-row"><span>ENROLLED</span><span>ABROAD</span></div>
+            </div>
+          </div>
+
+          <div class="stub reveal">
+            <div class="plane-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a3 3 0 10-2.8-4H6.8A3 3 0 104 8c0 1 .5 1.9 1.3 2.4l3.7 2.5M18 8c0 1-.5 1.9-1.3 2.4l-3.7 2.5M6 20a3 3 0 100-6 3 3 0 000 6zM18 20a3 3 0 100-6 3 3 0 000 6z"/></svg></div>
+            <div class="stub-card">
+              <span class="stage-no">Stage 10</span>
+              <h3>Referral</h3>
+              <p>Happy students tell the next ones — STUDI is usually the first thing they recommend.</p>
+              <div class="perf"></div>
+              <div class="tag-row"><span>WORD OF</span><span>MOUTH</span></div>
+            </div>
+          </div>
+
+          <div class="stub reveal">
+            <div class="plane-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8l4 4-4 4M3 12h18"/></svg></div>
+            <div class="stub-card">
+              <span class="stage-no">Stage 11</span>
+              <h3>More students</h3>
+              <p>Referrals bring the next wave of students back to STUDI content — and the loop begins again.</p>
+              <div class="perf"></div>
+              <div class="tag-row"><span>GROWTH</span><span>LOOP ⟲</span></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div class="scroll-hint">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        Scroll to follow the full itinerary
+      </div>
+      <div class="loop-note reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0115-6.7L21 8M21 3v5h-5M21 12a9 9 0 01-15 6.7L3 16M3 21v-5h5"/></svg>
+        STUDI becomes the always-on companion that stays with a student from their first question to post-visa support — then welcomes the next one in.
+      </div>
+    </div>
+  </section>
+
+  <!-- HANDOFF -->
+  <section class="section" id="counsellor">
+    <div class="wrap">
+      <div class="handoff-grid">
+        <div class="reveal">
+          <span class="eyebrow" style="color:var(--coral-dark); background:rgba(214,84,60,0.1); border-color:rgba(214,84,60,0.25);">Knowing when to step back</span>
+          <h2 style="margin-bottom:20px;">STUDI answers fast. Humans handle what's personal.</h2>
+          <p style="color:var(--ink-soft); font-size:16px; line-height:1.65; margin-bottom:28px;">STUDI is built to recognize the edge of its own lane — and hand you off cleanly, with full context, whenever your case needs a person.</p>
+          <ul class="handoff-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+              Your question depends on documents only a counsellor can review
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg>
+              A visa deadline or interview is close enough to need urgent human help
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20l-8-4V6l8 4 8-4v10l-8 4z"/></svg>
+              Your profile crosses into a genuinely case-by-case decision
+            </li>
+          </ul>
+          <a href="#" class="btn btn-coral">Book a counsellor session</a>
+        </div>
+
+        <div class="reveal">
+          <div class="counsellor-card">
+            <div class="top-row">
+              <div class="counsellor-avatar">SR</div>
+              <div>
+                <div class="n">Sadia Rahman</div>
+                <div class="r">Study Abroad Counsellor · Canada &amp; UK</div>
+              </div>
+            </div>
+            <div class="meta-row">
+              <span class="meta-pill">Briefed by STUDI</span>
+              <span class="meta-pill">Available today, 4:30 PM</span>
+            </div>
+            <p class="note">"STUDI already told me you're applying for a Master's in Canada with an IELTS 6.5 — let's talk through your options and get your SOP started."</p>
+            <a href="#" class="btn btn-ghost" style="width:100%; justify-content:center;">Confirm this slot</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="cta-band">
+    <div class="wrap">
+      <h2 class="reveal">Your journey starts with one question.</h2>
+      <p class="reveal">Whatever stage you're at — just discovering, mid-application, or packing your bags — STUDI is already listening.</p>
+      <div class="hero-ctas reveal">
+        <a href="#meet-studi" class="btn btn-cream">Ask STUDI now</a>
+        <a href="#counsellor" class="btn btn-ghost">Talk to a counsellor</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#top" class="brand">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3C8 3 5 6 5 10c0 3 1.5 5 2.5 6.2L7 21l3.2-1.6c.6.1 1.2.2 1.8.2s1.2-.1 1.8-.2L17 21l-.5-4.8C17.5 15 19 13 19 10c0-4-3-7-7-7z" stroke="#F6EFE1" stroke-width="1.4" stroke-linejoin="round"/><circle cx="9.2" cy="10" r="1.5" fill="#E8A23D"/><circle cx="14.8" cy="10" r="1.5" fill="#E8A23D"/></svg>
+          </span>
+          <span class="brand-text">
+            <span class="name">STUDI</span>
+            <span class="sub">by Studyln</span>
+          </span>
+        </a>
+        <p>The always-on study abroad companion — answering FAQs instantly, and bringing in real Studyln counsellors exactly when you need one.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#how-it-works">How it works</a></li>
+            <li><a href="#meet-studi">Meet STUDI</a></li>
+            <li><a href="#journey">The journey</a></li>
+            <li><a href="#faqs">FAQ topics</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Studyln</h4>
+          <ul>
+            <li><a href="#">About us</a></li>
+            <li><a href="#">Destinations</a></li>
+            <li><a href="#counsellor">Book a counsellor</a></li>
+            <li><a href="#">Success stories</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="#">hello@studyln.com</a></li>
+            <li><a href="#">WhatsApp us</a></li>
+            <li><a href="#">Sylhet · Dhaka</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Studyln. STUDI is Studyln's AI companion, not a replacement for licensed immigration advice.</span>
+      <span>Made for students headed somewhere new.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('is-visible'));
+  }
+
+  // Chat demo
+  const phoneBody = document.getElementById('phoneBody');
+  const suggestWrap = document.getElementById('phoneSuggest');
+  const chips = suggestWrap.querySelectorAll('.chip');
+
+  const answers = {
+    ielts: {
+      user: "What IELTS score do I need for Canada?",
+      bot: "For most Canadian bachelor's programs, Studyln's database shows a minimum overall IELTS of 6.0–6.5, with no band under 5.5. Top universities and Master's programs often ask for 6.5–7.0. Want me to check the exact requirement for a specific university?"
+    },
+    cost: {
+      user: "How much does studying in the UK cost?",
+      bot: "Tuition in the UK typically runs £10,000–£20,000/year for undergrad and up to £30,000 for some Master's programs, plus about £1,000–£1,400/month for living costs in London (less elsewhere). I can break this down by city or course type if that helps."
+    },
+    visa: {
+      user: "My visa interview is in 3 days, help!",
+      handoff: {
+        tag: "Escalating to a human · qualified lead",
+        title: "This calls for a counsellor, fast.",
+        desc: "I've flagged this as urgent and pulled your profile. A Studyln visa counsellor will message you within the hour to prep your interview."
+      }
+    }
+  };
+
+  function addBubble(text, cls) {
+    const div = document.createElement('div');
+    div.className = 'bubble ' + cls;
+    div.textContent = text;
+    phoneBody.appendChild(div);
+    phoneBody.scrollTop = phoneBody.scrollHeight;
+    return div;
+  }
+
+  function addHandoff(data) {
+    const div = document.createElement('div');
+    div.className = 'bubble handoff';
+    div.innerHTML = '<span class="tag">' + data.tag + '</span><strong>' + data.title + '</strong><span class="desc">' + data.desc + '</span>';
+    phoneBody.appendChild(div);
+    phoneBody.scrollTop = phoneBody.scrollHeight;
+  }
+
+  function showTyping() {
+    const div = document.createElement('div');
+    div.className = 'typing';
+    div.id = 'typingIndicator';
+    div.innerHTML = '<span></span><span></span><span></span>';
+    phoneBody.appendChild(div);
+    phoneBody.scrollTop = phoneBody.scrollHeight;
+  }
+
+  function removeTyping() {
+    const t = document.getElementById('typingIndicator');
+    if (t) t.remove();
+  }
+
+  function resetDemo() {
+    phoneBody.innerHTML = '<div class="bubble bot">Hey! I\'m STUDI 🦉 Ask me anything about studying abroad with Studyln — universities, visas, tests, costs, all of it.</div>';
+    chips.forEach(c => c.disabled = false);
+  }
+
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      const key = chip.dataset.q;
+      if (key === 'reset') {
+        resetDemo();
+        return;
+      }
+      chips.forEach(c => c.disabled = true);
+      const data = answers[key];
+      addBubble(data.user, 'user');
+      showTyping();
+      setTimeout(() => {
+        removeTyping();
+        if (data.handoff) {
+          addHandoff(data.handoff);
+        } else {
+          addBubble(data.bot, 'bot');
+        }
+        chips.forEach(c => { if (c.dataset.q === 'reset') c.disabled = false; });
+      }, 950);
+    });
+  });
+</script>
+
+</body>
+</html>
